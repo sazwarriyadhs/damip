@@ -1,0 +1,32 @@
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: damip-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-digital_asset_mi}
+      POSTGRES_USER: ${POSTGRES_USER:-damip}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change_me}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - damip_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U damip -d digital_asset_mi"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: damip-redis
+    restart: unless-stopped
+    ports:
+      - "${REDIS_PORT:-6389}:6379"
+    volumes:
+      - damip_redis_data:/data
+
+volumes:
+  damip_postgres_data:
+  damip_redis_data:
