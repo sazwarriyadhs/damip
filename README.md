@@ -28,6 +28,9 @@ The platform goes beyond simple price comparison by introducing an **AI-powered 
 *   **Opportunity & Anomaly Detection:** Rule-based AI analytics to flag high-spread opportunities (e.g., >7%) and unusual price deviations.
 *   **Data Sources Monitoring:** Pipeline status, normalization tracking, and data freshness monitoring to ensure data quality.
 *   **SkinScanner AI Integration (Simulated):** A dedicated dashboard module demonstrating how DAMIP's intelligence layer can integrate with existing aggregators like Skinscanner.gg.
+*   **Advanced Asset Filtering (Roadmap):** Designed to support wear, float, pattern, and StatTrak™ filters for precise asset valuation.
+*   **Cross-Marketplace Arbitrage:** Detects price discrepancies (spreads) between marketplaces to identify buying/selling opportunities.
+*   **Scalable Ingestion:** Architecture built to normalize and process data from 30+ marketplaces simultaneously.
 
 ## 🏗️ Architecture
 
