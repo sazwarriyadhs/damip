@@ -5,6 +5,7 @@ import (
 	"log"
 	"net/http"
 	"os"
+	"strings"
 	"time"
 )
 
@@ -154,14 +155,24 @@ func main() {
 
 	address := os.Getenv("API_ADDR")
 	if address == "" {
-		address = ":8081"
+		port := os.Getenv("PORT")
+		if port == "" {
+			port = "8081"
+		}
+		address = ":" + port
 	}
 
 	handler := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		origin := r.Header.Get("Origin")
-		if origin == "http://localhost:3002" ||
-			origin == "http://localhost:3004" {
-			w.Header().Set("Access-Control-Allow-Origin", origin)
+		allowedOrigins := os.Getenv("CORS_ALLOWED_ORIGINS")
+		if allowedOrigins == "" {
+			allowedOrigins = "http://localhost:3002,http://localhost:3004,https://damip-web.vercel.app"
+		}
+		for _, allowed := range strings.Split(allowedOrigins, ",") {
+			if origin == strings.TrimSpace(allowed) && origin != "" {
+				w.Header().Set("Access-Control-Allow-Origin", origin)
+				break
+			}
 		}
 		w.Header().Add("Vary", "Origin")
 		w.Header().Set("Access-Control-Allow-Methods", "GET, OPTIONS")
