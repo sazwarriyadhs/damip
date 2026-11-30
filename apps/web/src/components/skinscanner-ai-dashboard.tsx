@@ -95,10 +95,10 @@ export default function SkinScannerDashboard() {
   const load = useCallback(async () => {
     setLoading(true);
     const jobs = await Promise.allSettled([
-      fetchApi<Envelope<Asset[]> | Asset[]>("http://localhost:8081/api/v1/assets"),
-      fetchApi<Envelope<Marketplace[]> | Marketplace[]>("http://localhost:8081/api/v1/marketplaces"),
-      fetchApi<Envelope<Opportunity[]> | Opportunity[]>("http://localhost:8001/api/v1/intelligence/opportunities"),
-      fetchApi<Envelope<Anomaly[]> | Anomaly[]>("http://localhost:8001/api/v1/intelligence/anomalies"),
+      fetchApi<Envelope<Asset[]> | Asset[]>(`${process.env.NEXT_PUBLIC_API_URL || "http://localhost:8081"}/api/v1/assets`),
+      fetchApi<Envelope<Marketplace[]> | Marketplace[]>(`${process.env.NEXT_PUBLIC_API_URL || "http://localhost:8081"}/api/v1/marketplaces`),
+      fetchApi<Envelope<Opportunity[]> | Opportunity[]>(`${process.env.NEXT_PUBLIC_INTELLIGENCE_API_URL || "http://localhost:8001"}/api/v1/intelligence/opportunities`),
+      fetchApi<Envelope<Anomaly[]> | Anomaly[]>(`${process.env.NEXT_PUBLIC_INTELLIGENCE_API_URL || "http://localhost:8001"}/api/v1/intelligence/anomalies`),
     ]);
 
     const failed: string[] = [];

@@ -102,7 +102,7 @@ export default function ModulePage() {
 
     try {
       const response = await fetch(
-        `http://localhost:8081/api/v1/${config.endpoint}`,
+        `${process.env.NEXT_PUBLIC_API_URL || "http://localhost:8081"}/api/v1/${config.endpoint}`,
         { cache: "no-store" }
       );
 
@@ -115,7 +115,7 @@ export default function ModulePage() {
 
       if (slug === "marketplaces") {
         try {
-          const marketplaceResponse = await fetch("http://localhost:8081/api/v1/marketplace-intelligence");
+          const marketplaceResponse = await fetch(`${process.env.NEXT_PUBLIC_API_URL || "http://localhost:8081"}/api/v1/marketplace-intelligence`);
           if (!marketplaceResponse.ok) {
             throw new Error("Marketplace intelligence API returned " + marketplaceResponse.status);
           }
@@ -129,7 +129,7 @@ export default function ModulePage() {
       if (slug === "marketplaces") {
         try {
           const liquidityResponse = await fetch(
-            "http://localhost:8081/api/v1/liquidity-intelligence",
+            `${process.env.NEXT_PUBLIC_API_URL || "http://localhost:8081"}/api/v1/liquidity-intelligence`,
             { cache: "no-store" }
           );
 
@@ -160,7 +160,7 @@ export default function ModulePage() {
           const results = await Promise.all(
             endpoints.map(async (endpoint) => {
               const res = await fetch(
-                `http://localhost:8001/api/v1/intelligence/${endpoint}`,
+                `${process.env.NEXT_PUBLIC_INTELLIGENCE_API_URL || "http://localhost:8001"}/api/v1/intelligence/${endpoint}`,
                 { cache: "no-store" }
               );
 
