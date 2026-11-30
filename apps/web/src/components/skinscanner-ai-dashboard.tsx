@@ -4,15 +4,33 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { RefreshCw, Boxes, Store, Zap, Activity, AlertTriangle } from "lucide-react";
 
 type Asset = {
+  id?: string;
   asset?: string;
   name?: string;
   category?: string;
+  lowest?: number;
+  highest?: number;
+  spread?: number;
   lowest_price?: number;
   highest_price?: number;
   fair_value?: number;
   spread_percent?: number;
   change_24h?: number;
   signal?: string;
+};
+
+const assetImages: Record<string, string> = {
+  "asset-001": "/images/skins/ak47-redline.png",
+  "asset-002": "/images/skins/awp-asiimov.png",
+  "asset-003": "/images/skins/karambit-doppler.png",
+  "asset-004": "/images/skins/m4a4-howl.png",
+};
+
+const opportunityImages: Record<string, string> = {
+  "AK-47 | Redline": "/images/skins/ak47-redline.png",
+  "AWP | Asiimov": "/images/skins/awp-asiimov.png",
+  "Karambit | Doppler": "/images/skins/karambit-doppler.png",
+  "M4A4 | Howl": "/images/skins/m4a4-howl.png",
 };
 
 type Marketplace = {
@@ -110,7 +128,7 @@ export default function SkinScannerDashboard() {
 
   const averageSpread = useMemo(
     () => assets.length
-      ? assets.reduce((sum, item) => sum + (item.spread_percent || 0), 0) / assets.length
+      ? assets.reduce((sum, item) => sum + (item.spread_percent ?? item.spread ?? 0), 0) / assets.length
       : 0,
     [assets]
   );
@@ -207,12 +225,35 @@ export default function SkinScannerDashboard() {
               <tbody>
                 {assets.map((asset, index) => (
                   <tr key={`${asset.asset || asset.name}-${index}`}>
-                    <td><strong>{asset.asset || asset.name || "Unknown"}</strong></td>
+                    <td>
+                      <div style={{ display: "flex", alignItems: "center", gap: 12, minWidth: 190 }}>
+                        <div style={{
+                          width: 76,
+                          height: 48,
+                          flexShrink: 0,
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          background: "rgba(255,255,255,0.04)",
+                          borderRadius: 8,
+                          overflow: "hidden"
+                        }}>
+                          {asset.id && assetImages[asset.id] && (
+                            <img
+                              src={assetImages[asset.id]}
+                              alt={asset.name || asset.asset || "CS2 skin"}
+                              style={{ width: "100%", height: "100%", objectFit: "contain" }}
+                            />
+                          )}
+                        </div>
+                        <strong>{asset.asset || asset.name || "Unknown"}</strong>
+                      </div>
+                    </td>
                     <td>{asset.category || "—"}</td>
-                    <td className="price-cell">{money(asset.lowest_price)}</td>
-                    <td className="price-cell">{money(asset.highest_price)}</td>
+                    <td className="price-cell">{money(asset.lowest_price ?? asset.lowest)}</td>
+                    <td className="price-cell">{money(asset.highest_price ?? asset.highest)}</td>
                     <td className="price-cell">{money(asset.fair_value)}</td>
-                    <td><span className="spread-pill">{pct(asset.spread_percent)}</span></td>
+                    <td><span className="spread-pill">{pct(asset.spread_percent ?? asset.spread)}</span></td>
                     <td><span className={`signal-pill ${(asset.signal || "watch").toLowerCase()}`}>{asset.signal || "—"}</span></td>
                   </tr>
                 ))}
@@ -232,7 +273,26 @@ export default function SkinScannerDashboard() {
           <div className="opportunity-list">
             {opportunities.map((item, index) => (
               <div className="opportunity-item" key={`${item.asset}-${index}`}>
-                <div className="asset-mini green">{(item.asset || "AS").slice(0, 2)}</div>
+                {opportunityImages[item.asset || ""] ? (
+                  <img
+                    src={opportunityImages[item.asset || ""]}
+                    alt={item.asset || "CS2 skin"}
+                    style={{
+                      width: 48,
+                      height: 40,
+                      objectFit: "contain",
+                      borderRadius: 7,
+                      background: "#172638",
+                      border: "1px solid #2a4056",
+                      padding: 2,
+                      flexShrink: 0
+                    }}
+                  />
+                ) : (
+                  <div className="asset-mini green">
+                    {(item.asset || "AS").slice(0, 2)}
+                  </div>
+                )}
                 <div className="opportunity-info">
                   <strong>{item.asset || "Unknown asset"}</strong>
                   <span>{item.signal || "Signal"}</span>

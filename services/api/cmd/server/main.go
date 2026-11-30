@@ -62,6 +62,54 @@ func main() {
 			{"name": "DMarket", "status": "Simulated", "coverage": "89.2%", "latency": "N/A", "mode": "Sample data"},
 		})
 	})
+	mux.HandleFunc("/api/v1/marketplace-intelligence", func(w http.ResponseWriter, r *http.Request) {
+		send(w, []map[string]any{
+			{"name": "Skinport", "buyer_fee_pct": 0.0, "seller_fee_pct": 6.0, "deposit_fee_pct": nil, "withdrawal_fee_pct": nil, "fee_basis": "Illustrative placeholder", "data_status": "SIMULATED"},
+			{"name": "CSFloat", "buyer_fee_pct": 2.0, "seller_fee_pct": 2.0, "deposit_fee_pct": nil, "withdrawal_fee_pct": nil, "fee_basis": "Illustrative placeholder", "data_status": "SIMULATED"},
+			{"name": "BUFF163", "buyer_fee_pct": 2.5, "seller_fee_pct": 2.5, "deposit_fee_pct": nil, "withdrawal_fee_pct": nil, "fee_basis": "Illustrative placeholder", "data_status": "SIMULATED"},
+			{"name": "DMarket", "buyer_fee_pct": 2.5, "seller_fee_pct": 2.0, "deposit_fee_pct": nil, "withdrawal_fee_pct": nil, "fee_basis": "Illustrative placeholder", "data_status": "SIMULATED"},
+		})
+	})
+	mux.HandleFunc("/api/v1/liquidity-intelligence", func(w http.ResponseWriter, r *http.Request) {
+		send(w, []map[string]any{
+			{
+				"marketplace":        "Skinport",
+				"volume_24h_usd":     125000.0,
+				"active_listings":    8420,
+				"bid_ask_spread_pct": 2.4,
+				"depth_2pct_usd":     18500.0,
+				"liquidity_score":    86,
+				"data_status":        "SIMULATED",
+			},
+			{
+				"marketplace":        "CSFloat",
+				"volume_24h_usd":     98000.0,
+				"active_listings":    6350,
+				"bid_ask_spread_pct": 1.8,
+				"depth_2pct_usd":     22100.0,
+				"liquidity_score":    91,
+				"data_status":        "SIMULATED",
+			},
+			{
+				"marketplace":        "BUFF163",
+				"volume_24h_usd":     210000.0,
+				"active_listings":    15400,
+				"bid_ask_spread_pct": 3.1,
+				"depth_2pct_usd":     31200.0,
+				"liquidity_score":    88,
+				"data_status":        "SIMULATED",
+			},
+			{
+				"marketplace":        "DMarket",
+				"volume_24h_usd":     76000.0,
+				"active_listings":    4920,
+				"bid_ask_spread_pct": 2.7,
+				"depth_2pct_usd":     12400.0,
+				"liquidity_score":    73,
+				"data_status":        "SIMULATED",
+			},
+		})
+	})
 
 	mux.HandleFunc("/api/v1/signals", func(w http.ResponseWriter, r *http.Request) {
 		send(w, []map[string]any{
@@ -110,7 +158,12 @@ func main() {
 	}
 
 	handler := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		w.Header().Set("Access-Control-Allow-Origin", "http://localhost:3002")
+		origin := r.Header.Get("Origin")
+		if origin == "http://localhost:3002" ||
+			origin == "http://localhost:3004" {
+			w.Header().Set("Access-Control-Allow-Origin", origin)
+		}
+		w.Header().Add("Vary", "Origin")
 		w.Header().Set("Access-Control-Allow-Methods", "GET, OPTIONS")
 		w.Header().Set("Access-Control-Allow-Headers", "Content-Type, Authorization")
 

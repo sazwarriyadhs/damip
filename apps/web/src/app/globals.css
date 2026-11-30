@@ -310,3 +310,157 @@ td { padding: 11px 9px; border-bottom: 1px solid #202d3e; font-size: 10px; color
   .footer { flex-direction: column; gap: 7px; }
   .table-footer { align-items: flex-start; flex-direction: column; gap: 8px; }
 }
+
+/* DAMIP Asset Category Explorer */
+.category-explorer {
+  margin: 28px 0;
+}
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.category-card {
+  min-width: 0;
+  overflow: hidden;
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  background: #111c2c;
+  border: 1px solid #243449;
+  border-radius: 12px;
+  transition: border-color .2s ease, transform .2s ease;
+}
+
+.category-card:hover {
+  border-color: #10b981;
+  transform: translateY(-3px);
+}
+
+.category-image {
+  height: 155px;
+  position: relative;
+  overflow: hidden;
+  background: #0b1421;
+}
+
+.category-image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform .3s ease;
+}
+
+.category-card:hover .category-image img {
+  transform: scale(1.045);
+}
+
+.category-image-overlay {
+  position: absolute;
+  inset: 35% 0 0;
+  background: linear-gradient(transparent, rgba(8, 17, 30, .85));
+}
+
+.category-open {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #6ee7b7;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .06em;
+}
+
+.category-content {
+  padding: 15px;
+}
+
+.category-label {
+  color: #8191a7;
+  font-size: 9px;
+  letter-spacing: .09em;
+  font-weight: 700;
+}
+
+.category-content h3 {
+  margin: 5px 0 8px;
+  color: #f1f5f9;
+  font-size: 19px;
+}
+
+.category-content strong {
+  display: block;
+  color: #34d399;
+  font-size: 12px;
+}
+
+.category-content p {
+  margin: 6px 0 0;
+  color: #94a3b8;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.category-disclaimer {
+  margin-top: 12px;
+  color: #8191a7;
+  font-size: 11px;
+}
+
+@media (max-width: 900px) {
+  .category-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .category-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .category-image {
+    height: 180px;
+  }
+}
+/* DAMIP Category Intelligence Workspace */
+.category-workspace { padding-bottom: 30px; }
+.category-breadcrumb { display:flex; align-items:center; gap:10px; margin-bottom:22px; color:#8191a7; font-size:12px; }
+.category-breadcrumb a,.category-back-link a { display:inline-flex; align-items:center; gap:7px; color:#a8b7c9; text-decoration:none; }
+.category-breadcrumb a:hover,.category-back-link a:hover { color:#34d399; }
+.category-hero { overflow:hidden; display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); background:#111c2c; border:1px solid #243449; border-radius:14px; min-height:290px; }
+.category-hero-image { position:relative; min-height:290px; overflow:hidden; background:#0b1421; }
+.category-hero-image img { width:100%; height:100%; min-height:290px; position:absolute; inset:0; object-fit:cover; }
+.category-hero-shade { position:absolute; inset:0; background:linear-gradient(90deg,rgba(8,17,30,.08),rgba(8,17,30,.48)); }
+.category-hero-tag { position:absolute; left:20px; bottom:18px; color:#a7f3d0; font-size:10px; font-weight:700; letter-spacing:.1em; }
+.category-hero-content { padding:32px; align-self:center; }
+.category-eyebrow { display:flex; align-items:center; gap:8px; color:#34d399; font-size:10px; font-weight:700; letter-spacing:.1em; }
+.category-eyebrow span { width:18px; height:2px; background:#10b981; }
+.category-hero-content h1 { margin:14px 0 7px; color:#f1f5f9; font-size:clamp(27px,3vw,38px); line-height:1.15; }
+.category-hero-content h2 { margin:0; color:#34d399; font-size:16px; font-weight:600; }
+.category-hero-content > p { max-width:470px; margin:14px 0 20px; color:#94a3b8; font-size:13px; line-height:1.7; }
+.category-status,.category-demo-badge { display:inline-flex; align-items:center; gap:7px; padding:7px 10px; color:#fbbf24; background:rgba(245,158,11,.08); border:1px solid rgba(245,158,11,.2); border-radius:6px; font-size:9px; font-weight:700; letter-spacing:.06em; }
+.category-intelligence-section { margin-top:30px; }
+.category-section-heading { display:flex; align-items:center; justify-content:space-between; gap:15px; margin-bottom:16px; }
+.category-section-label { color:#34d399; font-size:9px; font-weight:700; letter-spacing:.12em; }
+.category-section-heading h2 { margin:5px 0; color:#f1f5f9; font-size:20px; }
+.category-section-heading p { margin:0; color:#8191a7; font-size:12px; }
+.category-dimension-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:13px; }
+.category-dimension-card { padding:18px; min-width:0; background:#111c2c; border:1px solid #243449; border-radius:10px; }
+.category-dimension-icon { display:flex; align-items:center; justify-content:center; width:38px; height:38px; color:#34d399; background:rgba(16,185,129,.1); border-radius:9px; margin-bottom:15px; }
+.category-dimension-card > span { color:#8191a7; font-size:9px; letter-spacing:.08em; }
+.category-dimension-card h3 { min-height:42px; margin:8px 0; color:#e2e8f0; font-size:14px; }
+.category-dimension-card p { min-height:48px; margin:0; color:#8191a7; font-size:11px; line-height:1.6; }
+.category-dimension-status { margin-top:14px; color:#fbbf24; font-size:9px; font-weight:700; letter-spacing:.06em; }
+.category-data-notice { display:flex; gap:14px; align-items:flex-start; margin-top:22px; padding:18px; color:#34d399; background:rgba(16,185,129,.055); border:1px solid rgba(16,185,129,.2); border-radius:10px; }
+.category-data-notice strong { color:#d1fae5; font-size:13px; }
+.category-data-notice p { margin:5px 0 0; color:#94a3b8; font-size:11px; line-height:1.6; }
+.category-back-link { display:flex; justify-content:space-between; flex-wrap:wrap; gap:14px; margin-top:24px; font-size:12px; }
+@media(max-width:900px) { .category-dimension-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:650px) { .category-hero { grid-template-columns:1fr; } .category-hero-image,.category-hero-image img { min-height:210px; } .category-hero-content { padding:22px; } }
+@media(max-width:450px) { .category-dimension-grid { grid-template-columns:1fr; } .category-section-heading { align-items:flex-start; flex-direction:column; } }

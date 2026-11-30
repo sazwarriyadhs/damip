@@ -47,6 +47,22 @@ const modules: Record<string, any> = {
 
 const moneyFields = ["lowest", "highest", "fair_value", "average_cost", "estimated_value", "unrealized_pnl"];
 
+const skinImages: Record<string, string> = {
+  "asset-001": "/images/skins/ak47-redline.png",
+  "asset-002": "/images/skins/awp-asiimov.png",
+  "asset-003": "/images/skins/karambit-doppler.png",
+  "asset-004": "/images/skins/m4a4-howl.png",
+  "AK-47 | Redline": "/images/skins/ak47-redline.png",
+  "AWP | Asiimov": "/images/skins/awp-asiimov.png",
+  "Karambit | Doppler": "/images/skins/karambit-doppler.png",
+  "M4A4 | Howl": "/images/skins/m4a4-howl.png",
+};
+const marketplaceImages: Record<string, string> = {
+  "Skinport": "/images/marketplaces/skinport.svg",
+  "CSFloat": "/images/marketplaces/csfloat.svg",
+  "BUFF163": "/images/marketplaces/buff163.svg",
+  "DMarket": "/images/marketplaces/dmarket.svg",
+};
 function display(value: any, key: string) {
   if (value === null || value === undefined) return "—";
   if (moneyFields.includes(key) && typeof value === "number") {
@@ -67,6 +83,10 @@ export default function ModulePage() {
   const [search, setSearch] = useState("");
   const [intelligence, setIntelligence] = useState<any>(null);
   const [intelligenceError, setIntelligenceError] = useState("");
+  const [marketplaceIntel, setMarketplaceIntel] = useState<any[]>([]);
+  const [marketplaceIntelError, setMarketplaceIntelError] = useState("");
+  const [liquidityIntel, setLiquidityIntel] = useState<any[]>([]);
+  const [liquidityIntelError, setLiquidityIntelError] = useState("");
 
   async function loadData() {
     if (!config) return;
@@ -75,6 +95,10 @@ export default function ModulePage() {
     setError("");
     setIntelligenceError("");
     setIntelligence(null);
+    setMarketplaceIntel([]);
+    setMarketplaceIntelError("");
+    setLiquidityIntel([]);
+    setLiquidityIntelError("");
 
     try {
       const response = await fetch(
@@ -88,6 +112,41 @@ export default function ModulePage() {
 
       const result = await response.json();
       setPayload(result);
+
+      if (slug === "marketplaces") {
+        try {
+          const marketplaceResponse = await fetch("http://localhost:8081/api/v1/marketplace-intelligence");
+          if (!marketplaceResponse.ok) {
+            throw new Error("Marketplace intelligence API returned " + marketplaceResponse.status);
+          }
+          const marketplaceResult = await marketplaceResponse.json();
+          setMarketplaceIntel(Array.isArray(marketplaceResult.data) ? marketplaceResult.data : []);
+        } catch (marketplaceError: any) {
+          setMarketplaceIntelError(marketplaceError.message || "Unable to load marketplace intelligence");
+        }
+      }
+
+      if (slug === "marketplaces") {
+        try {
+          const liquidityResponse = await fetch(
+            "http://localhost:8081/api/v1/liquidity-intelligence",
+            { cache: "no-store" }
+          );
+
+          if (!liquidityResponse.ok) {
+            throw new Error("Liquidity API returned " + liquidityResponse.status);
+          }
+
+          const liquidityResult = await liquidityResponse.json();
+          setLiquidityIntel(
+            Array.isArray(liquidityResult.data) ? liquidityResult.data : []
+          );
+        } catch (liquidityError: any) {
+          setLiquidityIntelError(
+            liquidityError.message || "Unable to load liquidity intelligence"
+          );
+        }
+      }
 
       if (slug === "price-intelligence") {
         try {
@@ -183,6 +242,36 @@ export default function ModulePage() {
             </div>
           </div>
 
+          {(slug === "data-sources" || slug === "settings") && (
+            <div style={{
+              display: "flex",
+              alignItems: "center",
+              gap: 16,
+              padding: 16,
+              margin: "18px 0 24px",
+              background: "#101e2e",
+              border: "1px solid #26394d",
+              borderRadius: 9
+            }}>
+              <img
+                src={slug === "data-sources"
+                  ? "/images/data-sources/pipeline.svg"
+                  : "/images/platform/settings.svg"}
+                alt={slug === "data-sources" ? "Data pipeline illustration" : "Platform settings illustration"}
+                style={{ width: 180, maxWidth: "40%", height: 105, objectFit: "contain" }}
+              />
+              <div>
+                <strong style={{ color: "#d6e2ef", fontSize: 13 }}>
+                  {slug === "data-sources" ? "Data Pipeline Monitoring" : "Platform Configuration"}
+                </strong>
+                <p style={{ color: "#8998ad", fontSize: 11, marginBottom: 0 }}>
+                  {slug === "data-sources"
+                    ? "Source ingestion, processing and data normalisation."
+                    : "Environment, API and platform configuration overview."}
+                </p>
+              </div>
+            </div>
+          )}
           {slug === "price-intelligence" && (
             <section style={{
               marginBottom: 24,
@@ -392,6 +481,336 @@ export default function ModulePage() {
               )}
             </section>
           )}
+          {slug === "marketplaces" && (
+            <section style={{
+              background: "#101a29",
+              border: "1px solid #29394d",
+              borderRadius: 10,
+              padding: 18,
+              marginBottom: 20
+            }}>
+              <div style={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                gap: 12,
+                flexWrap: "wrap",
+                marginBottom: 16
+              }}>
+                <div>
+                  <h2 style={{ color: "#f0c674", fontSize: 17, margin: 0 }}>
+                    Marketplace Fee Intelligence
+                  </h2>
+                  <p style={{ color: "#91a3b7", fontSize: 11, margin: "5px 0 0" }}>
+                    Fee structure and estimated transaction economics
+                  </p>
+                </div>
+                <span style={{
+                  background: "#422f17",
+                  color: "#f0c674",
+                  border: "1px solid #795b2c",
+                  borderRadius: 5,
+                  padding: "5px 9px",
+                  fontSize: 10,
+                  fontWeight: 700
+                }}>
+                  SIMULATED DATA
+                </span>
+              </div>
+
+              {marketplaceIntelError && (
+                <p style={{ color: "#fca5a5", fontSize: 12 }}>
+                  {marketplaceIntelError}
+                </p>
+              )}
+
+              {!marketplaceIntelError && marketplaceIntel.length === 0 && (
+                <p style={{ color: "#91a3b7", fontSize: 12 }}>
+                  Loading marketplace fee data...
+                </p>
+              )}
+
+              <div style={{
+                display: "grid",
+                gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))",
+                gap: 12
+              }}>
+                {marketplaceIntel.map((market: any) => {
+                  const buyPrice = 100;
+                  const sellPrice = 110;
+                  const buyerFee = Number(market.buyer_fee_pct || 0);
+                  const sellerFee = Number(market.seller_fee_pct || 0);
+                  const totalCost = buyPrice * (1 + buyerFee / 100);
+                  const netRevenue = sellPrice * (1 - sellerFee / 100);
+                  const netSpread = netRevenue - totalCost;
+                  const netSpreadPct = totalCost > 0 ? (netSpread / totalCost) * 100 : 0;
+
+                  return (
+                    <div key={market.name} style={{
+                      background: "#142235",
+                      border: "1px solid #29394d",
+                      borderRadius: 8,
+                      padding: 14
+                    }}>
+                      <div style={{
+                        display: "flex",
+                        justifyContent: "space-between",
+                        alignItems: "center",
+                        gap: 8
+                      }}>
+                        <strong style={{ color: "#f1f5f9", fontSize: 13 }}>
+                          {market.name}
+                        </strong>
+                        <span style={{ color: "#e8bd6b", fontSize: 9 }}>
+                          {market.data_status}
+                        </span>
+                      </div>
+
+                      <div style={{
+                        display: "grid",
+                        gridTemplateColumns: "1fr 1fr",
+                        gap: 10,
+                        marginTop: 14
+                      }}>
+                        <div>
+                          <div style={{ color: "#8191a7", fontSize: 10 }}>Buyer fee</div>
+                          <strong style={{ color: "#e2e8f0", fontSize: 16 }}>
+                            {buyerFee.toFixed(2)}%
+                          </strong>
+                        </div>
+                        <div>
+                          <div style={{ color: "#8191a7", fontSize: 10 }}>Seller fee</div>
+                          <strong style={{ color: "#e2e8f0", fontSize: 16 }}>
+                            {sellerFee.toFixed(2)}%
+                          </strong>
+                        </div>
+                      </div>
+
+                      <div style={{
+                        borderTop: "1px solid #29394d",
+                        marginTop: 13,
+                        paddingTop: 12
+                      }}>
+                        <div style={{ color: "#8191a7", fontSize: 10 }}>
+                          Estimated net spread
+                        </div>
+                        <strong style={{
+                          color: netSpread >= 0 ? "#34d399" : "#f87171",
+                          fontSize: 20
+                        }}>
+                          {netSpread >= 0 ? "+" : ""}${netSpread.toFixed(2)}
+                        </strong>
+                        <div style={{ color: "#91a3b7", fontSize: 10, marginTop: 3 }}>
+                          {netSpreadPct.toFixed(2)}% · Buy $100 / Sell $110
+                        </div>
+                      </div>
+
+                      <div style={{
+                        color: "#8191a7",
+                        fontSize: 10,
+                        marginTop: 12,
+                        lineHeight: 1.5
+                      }}>
+                        Deposit / withdrawal: Not modeled
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              <div style={{
+                background: "#1b2939",
+                borderRadius: 6,
+                padding: 11,
+                marginTop: 14,
+                color: "#91a3b7",
+                fontSize: 10,
+                lineHeight: 1.6
+              }}>
+                Illustrative fee assumptions only. These are not verified official marketplace tariffs.
+                Net spread excludes deposit, withdrawal, currency conversion, liquidity, slippage,
+                taxes and other costs. It is not a guaranteed or executable arbitrage opportunity.
+              </div>
+            </section>
+          )}
+          {slug === "marketplaces" && (
+            <section style={{
+              background: "#101a29",
+              border: "1px solid #29394d",
+              borderRadius: 10,
+              padding: 18,
+              marginBottom: 20
+            }}>
+              <div style={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                gap: 12,
+                flexWrap: "wrap",
+                marginBottom: 16
+              }}>
+                <div>
+                  <h2 style={{ color: "#f0c674", fontSize: 17, margin: 0 }}>
+                    Marketplace Liquidity Intelligence
+                  </h2>
+                  <p style={{ color: "#91a3b7", fontSize: 11, margin: "5px 0 0" }}>
+                    Trading activity, market depth and liquidity quality
+                  </p>
+                </div>
+                <span style={{
+                  background: "#422f17",
+                  color: "#f0c674",
+                  border: "1px solid #795b2c",
+                  borderRadius: 5,
+                  padding: "5px 9px",
+                  fontSize: 10,
+                  fontWeight: 700
+                }}>
+                  SIMULATED DATA
+                </span>
+              </div>
+
+              {liquidityIntelError && (
+                <p style={{ color: "#fca5a5", fontSize: 12 }}>
+                  {liquidityIntelError}
+                </p>
+              )}
+
+              {!liquidityIntelError && liquidityIntel.length === 0 && (
+                <p style={{ color: "#91a3b7", fontSize: 12 }}>
+                  Loading marketplace liquidity data...
+                </p>
+              )}
+
+              <div style={{
+                display: "grid",
+                gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))",
+                gap: 12
+              }}>
+                {liquidityIntel.map((market: any) => {
+                  const score = Math.max(
+                    0,
+                    Math.min(100, Number(market.liquidity_score) || 0)
+                  );
+
+                  return (
+                    <div key={market.marketplace} style={{
+                      background: "#142235",
+                      border: "1px solid #29394d",
+                      borderRadius: 8,
+                      padding: 14
+                    }}>
+                      <div style={{
+                        display: "flex",
+                        justifyContent: "space-between",
+                        alignItems: "center",
+                        gap: 8,
+                        marginBottom: 15
+                      }}>
+                        <strong style={{ color: "#f1f5f9", fontSize: 14 }}>
+                          {market.marketplace}
+                        </strong>
+                        <span style={{ color: "#e8bd6b", fontSize: 9 }}>
+                          {market.data_status}
+                        </span>
+                      </div>
+
+                      <div style={{
+                        display: "grid",
+                        gridTemplateColumns: "1fr 1fr",
+                        gap: 14
+                      }}>
+                        <div>
+                          <div style={{ color: "#8191a7", fontSize: 10 }}>
+                            24h Volume
+                          </div>
+                          <strong style={{ color: "#e2e8f0", fontSize: 17 }}>
+                            ${Number(market.volume_24h_usd || 0).toLocaleString("en-US")}
+                          </strong>
+                        </div>
+
+                        <div>
+                          <div style={{ color: "#8191a7", fontSize: 10 }}>
+                            Active Listings
+                          </div>
+                          <strong style={{ color: "#e2e8f0", fontSize: 17 }}>
+                            {Number(market.active_listings || 0).toLocaleString("en-US")}
+                          </strong>
+                        </div>
+
+                        <div>
+                          <div style={{ color: "#8191a7", fontSize: 10 }}>
+                            Bid-Ask Spread
+                          </div>
+                          <strong style={{ color: "#fbbf24", fontSize: 16 }}>
+                            {Number(market.bid_ask_spread_pct || 0).toFixed(2)}%
+                          </strong>
+                        </div>
+
+                        <div>
+                          <div style={{ color: "#8191a7", fontSize: 10 }}>
+                            Depth within 2%
+                          </div>
+                          <strong style={{ color: "#e2e8f0", fontSize: 16 }}>
+                            ${Number(market.depth_2pct_usd || 0).toLocaleString("en-US")}
+                          </strong>
+                        </div>
+                      </div>
+
+                      <div style={{
+                        borderTop: "1px solid #29394d",
+                        marginTop: 15,
+                        paddingTop: 12
+                      }}>
+                        <div style={{
+                          display: "flex",
+                          justifyContent: "space-between",
+                          alignItems: "center",
+                          marginBottom: 7
+                        }}>
+                          <span style={{ color: "#91a3b7", fontSize: 11 }}>
+                            Liquidity Score
+                          </span>
+                          <strong style={{ color: "#34d399", fontSize: 16 }}>
+                            {score}/100
+                          </strong>
+                        </div>
+
+                        <div style={{
+                          height: 7,
+                          background: "#26364a",
+                          borderRadius: 10,
+                          overflow: "hidden"
+                        }}>
+                          <div style={{
+                            height: "100%",
+                            width: `${score}%`,
+                            background: "#10b981",
+                            borderRadius: 10
+                          }} />
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              <div style={{
+                background: "#1b2939",
+                borderRadius: 6,
+                padding: 11,
+                marginTop: 14,
+                color: "#91a3b7",
+                fontSize: 10,
+                lineHeight: 1.6
+              }}>
+                Illustrative simulated metrics only. Volume, listings, spread,
+                depth and liquidity scores are not sourced from live marketplace
+                transactions or verified order books.
+              </div>
+            </section>
+          )}
+
           <div style={{ display: "flex", justifyContent: "space-between", gap: 12, flexWrap: "wrap", marginBottom: 15 }}>
             <div style={{ display: "flex", alignItems: "center", gap: 8, background: "#101a29", border: "1px solid #29394d", padding: "9px 12px", borderRadius: 6 }}>
               <Search size={15} color="#8191a7" />
@@ -439,7 +858,30 @@ export default function ModulePage() {
                         <tr key={row.id || row.name || row.asset || index}>
                           {config.columns.map((key: string) => (
                             <td key={key} style={{ padding: 14, borderBottom: "1px solid #202d3e", color: "#c5d1df", fontSize: 11 }}>
-                              {display(key === "unrealized_pnl" ? row.estimated_value - (row.quantity * row.average_cost) : row[key], key)}
+                              {(key === "name" || key === "asset") ? (
+  (() => {
+    const assetName = String(row.name || row.asset || "");
+    const image = skinImages[String(row.id || "")] || skinImages[assetName] || (slug === "marketplaces" ? marketplaceImages[assetName] : undefined);
+    return image ? (
+      <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+        <img
+          src={image}
+          alt={String(row.name || "CS2 skin")}
+          style={{
+            width: 48,
+            height: 36,
+            objectFit: "contain",
+            borderRadius: 5,
+            background: "#172638",
+            border: "1px solid #2a4056",
+            padding: 2
+          }}
+        />
+        <span>{display(row[key], key)}</span>
+      </div>
+    ) : display(row[key], key);
+  })()
+) : display(key === "unrealized_pnl" ? row.estimated_value - (row.quantity * row.average_cost) : row[key], key)}
                             </td>
                           ))}
                         </tr>

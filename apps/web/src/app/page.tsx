@@ -60,6 +60,7 @@ const priceHistory = [
 const assets = [
   {
     name: "AK-47 | Redline",
+    image: "/images/skins/ak47-redline.png",
     category: "Rifle · Field-Tested",
     symbol: "AK",
     color: "orange",
@@ -73,6 +74,7 @@ const assets = [
   },
   {
     name: "AWP | Asiimov",
+    image: "/images/skins/awp-asiimov.png",
     category: "Sniper Rifle · Field-Tested",
     symbol: "AW",
     color: "purple",
@@ -86,6 +88,7 @@ const assets = [
   },
   {
     name: "Karambit | Doppler",
+    image: "/images/skins/karambit-doppler.png",
     category: "Knife · Factory New",
     symbol: "KD",
     color: "blue",
@@ -99,6 +102,7 @@ const assets = [
   },
   {
     name: "M4A4 | Howl",
+    image: "/images/skins/m4a4-howl.png",
     category: "Rifle · Factory New",
     symbol: "MH",
     color: "red",
@@ -268,10 +272,14 @@ export default function Home() {
               </div>
               <div className="opportunity-list">
                 {[
-                  { name: "AK-47 | Redline", market: "Skinport → CSFloat", gap: "+8.71%", amount: "$4.20", tone: "green" },
-                  { name: "AWP | Asiimov", market: "CSFloat → BUFF163", gap: "+7.10%", amount: "$6.50", tone: "green" },
-                  { name: "M4A4 | Howl", market: "DMarket → Skinport", gap: "+4.62%", amount: "$85.00", tone: "green" },
-                  { name: "Karambit | Doppler", market: "BUFF163 → CSFloat", gap: "+3.17%", amount: "$23.00", tone: "amber" },
+                  { name: "AK-47 | Redline",
+    image: "/images/skins/ak47-redline.png", market: "Skinport → CSFloat", gap: "+8.71%", amount: "$4.20", tone: "green" },
+                  { name: "AWP | Asiimov",
+    image: "/images/skins/awp-asiimov.png", market: "CSFloat → BUFF163", gap: "+7.10%", amount: "$6.50", tone: "green" },
+                  { name: "M4A4 | Howl",
+    image: "/images/skins/m4a4-howl.png", market: "DMarket → Skinport", gap: "+4.62%", amount: "$85.00", tone: "green" },
+                  { name: "Karambit | Doppler",
+    image: "/images/skins/karambit-doppler.png", market: "BUFF163 → CSFloat", gap: "+3.17%", amount: "$23.00", tone: "amber" },
                 ].map((item) => (
                   <div className="opportunity-item" key={item.name}>
                     <div className={`asset-mini ${item.tone}`}>{item.name.slice(0, 2)}</div>
@@ -292,7 +300,85 @@ export default function Home() {
             </section>
           </div>
 
-          <div className="lower-grid">
+                    <section className="category-explorer">
+            <div className="section-heading">
+              <div>
+                <h2>Asset Category Explorer</h2>
+                <p>Explore specialized intelligence across CS2 asset categories</p>
+              </div>
+              <span className="demo-tag">CATEGORY OVERVIEW</span>
+            </div>
+
+            <div className="category-grid">
+              {[
+                {
+                  name: "Rifle",
+                  image: "/images/categories/rifle.jpg",
+                  focus: "Price Volatility Intelligence",
+                  description: "Price movement and market spread analysis",
+                  href: "/categories/rifle",
+                },
+                {
+                  name: "Pistol",
+                  image: "/images/categories/pistol.jpg",
+                  focus: "Liquidity Intelligence",
+                  description: "Market depth and trading activity",
+                  href: "/categories/pistol",
+                },
+                {
+                  name: "AWP",
+                  image: "/images/categories/awp.jpg",
+                  focus: "Premium Valuation Intelligence",
+                  description: "Premium asset pricing and market variance",
+                  href: "/categories/awp",
+                },
+                {
+                  name: "Knife",
+                  image: "/images/categories/knife.jpg",
+                  focus: "Rarity Intelligence",
+                  description: "Collectible rarity and premium factors",
+                  href: "/categories/knife",
+                },
+                {
+                  name: "Gloves",
+                  image: "/images/categories/gloves.jpg",
+                  focus: "Wear & Collectible Intelligence",
+                  description: "Wear condition and collectible attributes",
+                  href: "/categories/gloves",
+                },
+                {
+                  name: "Stickers",
+                  image: "/images/categories/stickers.jpg",
+                  focus: "Collection Intelligence",
+                  description: "Rarity and collection-level analysis",
+                  href: "/categories/stickers",
+                },
+              ].map((category) => (
+                <Link
+                  href={category.href}
+                  key={category.name}
+                  className="category-card"
+                >
+                  <div className="category-image">
+                    <img src={category.image} alt={`${category.name} category`} />
+                    <span className="category-image-overlay" />
+                    <span className="category-open">EXPLORE <ArrowUpRight size={13} /></span>
+                  </div>
+                  <div className="category-content">
+                    <span className="category-label">CS2 ASSET CATEGORY</span>
+                    <h3>{category.name}</h3>
+                    <strong>{category.focus}</strong>
+                    <p>{category.description}</p>
+                  </div>
+                </Link>
+              ))}
+            </div>
+            <p className="category-disclaimer">
+              Category intelligence capabilities are under development. Displayed
+              descriptions indicate analysis focus, not verified live analytics.
+            </p>
+          </section>
+<div className="lower-grid">
             <section className="panel assets-panel">
               <div className="panel-header">
                 <div>
@@ -321,7 +407,27 @@ export default function Home() {
                       <tr key={asset.name}>
                         <td>
                           <div className="asset-cell">
-                            <div className={`asset-icon ${asset.color}`}>{asset.symbol}</div>
+                            <div className="asset-icon" style={{
+                              width: 76,
+                              height: 48,
+                              minWidth: 76,
+                              borderRadius: 8,
+                              overflow: "hidden",
+                              display: "flex",
+                              alignItems: "center",
+                              justifyContent: "center",
+                              background: "rgba(255,255,255,0.04)"
+                            }}>
+                              <img
+                                src={asset.image}
+                                alt={asset.name}
+                                style={{
+                                  width: "100%",
+                                  height: "100%",
+                                  objectFit: "contain"
+                                }}
+                              />
+                            </div>
                             <div><strong>{asset.name}</strong><span>{asset.category}</span></div>
                           </div>
                         </td>

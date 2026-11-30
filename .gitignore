@@ -11,3 +11,11 @@ __pycache__/
 .DS_Store
 backups/
 apps/web/backups/
+# Python virtual environments
+venv/
+
+# Local patch backups
+*.bak-*
+
+# Local development assistant metadata
+.refact/
