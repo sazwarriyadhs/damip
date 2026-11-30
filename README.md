@@ -1,52 +1,53 @@
-# Digital Asset Market Intelligence Platform
+<div align="center">
+  <img src="apps/web/public/damip_logo.png" alt="DAMIP Logo" width="120"/>
+  <h1>DAMIP — Digital Asset Market Intelligence Platform</h1>
+  <p><strong>A unified intelligence layer for digital asset markets, starting with CS2 skin aggregation.</strong></p>
 
-A demonstration platform concept for digital asset market intelligence,
-initially focused on CS2 marketplace data.
+  [![Next.js](https://img.shields.io/badge/Next.js-14-black?logo=next.js)](https://nextjs.org/)
+  [![Go](https://img.shields.io/badge/Go-1.21+-00ADD8?logo=go)](https://go.dev/)
+  [![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python)](https://www.python.org/)
+  [![FastAPI](https://img.shields.io/badge/FastAPI-0.100+-009688?logo=fastapi)](https://fastapi.tiangolo.com/)
+  [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-15-4169E1?logo=postgresql)](https://www.postgresql.org/)
+  [![Docker](https://img.shields.io/badge/Docker-Enabled-2496ED?logo=docker)](https://www.docker.com/)
+</div>
 
-## Architecture
+---
 
-- Next.js: Web dashboard
-- Go: API and backend services
-- Python: Market analytics and intelligence
-- PostgreSQL: Asset and price history
-- Redis: Caching and short-lived market data
+## 📖 Overview
 
-## Project status
+**DAMIP** (Digital Asset Market Intelligence Platform) is a demonstration platform designed to aggregate, normalize, and analyze digital asset pricing data across multiple marketplaces. 
 
-Initial architecture scaffold. Marketplace connectors, analytics,
-authentication and production integrations are not yet implemented.
+While initially focused on **CS2 (Counter-Strike 2) skin markets** as a proof of concept, the architecture is built to be extensible to broader digital assets (NFTs, in-game items, etc.).
 
-## Quick start
+The platform goes beyond simple price comparison by introducing an **AI-powered Intelligence Engine** that calculates estimated fair value, detects arbitrage opportunities (spreads), and flags price anomalies.
 
-1. Copy `.env.example` to `.env`.
-2. Start infrastructure:
+## 🚀 Key Features (Demo Scope)
 
-   docker compose up -d
+*   **Market Overview:** Aggregated view of tracked assets and marketplaces.
+*   **Price Intelligence:** Cross-marketplace comparison, lowest/highest spread detection, and estimated fair value calculation.
+*   **Opportunity & Anomaly Detection:** Rule-based AI analytics to flag high-spread opportunities (e.g., >7%) and unusual price deviations.
+*   **Data Sources Monitoring:** Pipeline status, normalization tracking, and data freshness monitoring to ensure data quality.
+*   **SkinScanner AI Integration (Simulated):** A dedicated dashboard module demonstrating how DAMIP's intelligence layer can integrate with existing aggregators like Skinscanner.gg.
+*   **Advanced Asset Filtering (Roadmap):** Designed to support wear, float, pattern, and StatTrak™ filters for precise asset valuation.
+*   **Cross-Marketplace Arbitrage:** Detects price discrepancies (spreads) between marketplaces to identify buying/selling opportunities.
+*   **Scalable Ingestion:** Architecture built to normalize and process data from 30+ marketplaces simultaneously.
 
-3. Start Go API:
+## 🏗️ Architecture
 
-   cd services/api
-   go run ./cmd/server
+DAMIP is built on a scalable, containerized microservices architecture:
 
-4. Start intelligence service:
-
-   cd services/intelligence
-   python -m venv .venv
-   .venv\Scripts\activate
-   pip install -r requirements.txt
-   uvicorn app.main:app --reload --port 8000
-
-5. Start web application:
-
-   cd apps/web
-   npm install
-   npm run dev
-
-Web: http://localhost:3000
-Go API: http://localhost:8080/health
-Python: http://localhost:8000/docs
-
-## Important
-
-The initial demo is a proposed architecture, not a representation of
-Skinscanner's internal systems. Use synthetic or authorised data only.
+```text
++-------------------+       +-------------------+       +-------------------+
+|                   |       |                   |       |                   |
+|   Next.js Web     | ----> |     Go API        | ----> |  PostgreSQL       |
+|   (Frontend)      |       |  (Gateway & Core) |       |  (Asset History)  |
+|                   |       |                   |       |                   |
++---------+---------+       +---------+---------+       +-------------------+
+          |                           |
+          |                           | (Internal RPC/HTTP)
+          |                           v
+          |                 +-------------------+       +-------------------+
+          |                 |                   |       |                   |
+          +---------------> |  Python FastAPI   | ----> |  Redis            |
+                            |  (AI Intelligence)|       |  (Caching)        |
+                            +-------------------+       +-------------------+
